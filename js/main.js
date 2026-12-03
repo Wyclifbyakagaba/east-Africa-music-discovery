@@ -261,10 +261,12 @@ function renderGrid(songs) {
 /* Filtering (genre + verified country)                                */
 /* ------------------------------------------------------------------ */
 
+
 function applyFilters() {
   const genre = GENRES.find((g) => g.value === els.genre.value) || GENRES[0];
   const country = els.country.value;
   const countryLabel = COUNTRIES.find((c) => c.code === country)?.name || "";
+  const isFavoritesView = state.view === "favorites";
 
   const cards = [...els.grid.children];
   let shown = 0;
@@ -273,23 +275,51 @@ function applyFilters() {
 
   for (const li of cards) {
     const song = li._song;
+
+    // Always show every saved song in the Favorites view.
     const genreOk =
-      !genre.match || genre.match.some((m) => song.genre.toLowerCase().includes(m));
+      isFavoritesView ||
+      !genre.match ||
+      genre.match.some((m) => song.genre.toLowerCase().includes(m));
 
     let countryOk = true;
     let unconfirmed = false;
-    if (country) {
+
+    if (country && !isFavoritesView) {
       const info = infoFor(song);
       const stillChecking = info === "pending" || (info === undefined && state.verifying);
-      if (info && info !== "pending" && info.country === country) countryOk = true;
-      else if (stillChecking) countryOk = true;
-      else {
+
+      if (info && info !== "pending" && info.country === country) {
+        countryOk = true;
+      } else if (stillChecking) {
+        countryOk = true;
+      } else {
         countryOk = state.showUnverified;
         unconfirmed = true;
       }
     }
 
     const visible = genreOk && countryOk;
+    li.hidden = !visible;
+
+    if (visible) shown++;
+    else if (!genreOk) hiddenByGenre++;
+    else if (unconfirmed) hiddenUnconfirmed++;
+  }
+
+  updateCount(shown, cards.length);
+
+  updateFilterMessage({
+    shown,
+    total: cards.length,
+    hiddenUnconfirmed,
+    hiddenByGenre,
+    country,
+    countryLabel
+  });
+
+
+   const visible = genreOk && countryOk;
     li.hidden = !visible;
     if (visible) shown++;
     else if (!genreOk) hiddenByGenre++;
@@ -298,7 +328,7 @@ function applyFilters() {
 
   updateCount(shown, cards.length);
   updateFilterMessage({ shown, total: cards.length, hiddenUnconfirmed, hiddenByGenre, country, countryLabel });
-}
+
 
 function updateCount(shown, total) {
   let text = total ? `${shown} of ${total} songs` : "";

@@ -27,7 +27,7 @@ export const COUNTRIES = [
   {
     code: "UG",
     name: "Uganda",
-    suggestions: ["Eddy Kenzo", "Jose Chameleone", "Sheebah", "Bobi Wine"],
+    suggestions: ["Eddy Kenzo", "Jose Chameleone", "Sheebah", "Bobi Wine","Gravity Omutujju","Mr sooda","Julian kanyomonzi"],
   },
   {
     code: "KE",
