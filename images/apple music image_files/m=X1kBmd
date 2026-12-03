@@ -1,0 +1,8 @@
+loaded_h_0(function(_){var window=this;
+_.v("X1kBmd");
+var h4E=_.Sb(_.Dqt,[0,_.zmd]);
+_.zg(_.m9a,class extends _.Gr{static Sa(){return{service:{Gi:_.rK}}}constructor(a){super();this.Gi=a.service.Gi}prefetch(a){return this.Gi.prefetch(a)}showViewerLite(a){var b=a.getClickTimestamp?.(),c=a.getViewerType(),d=a.getModalityOverride?(0,_.p9d)(a.getModalityOverride()):void 0,e=a.getEntrypoint(),f=a.getInteractionVed();{let h=a.getInteractionContext?.(),k=a.getInteractionUserAction?.();if(h!==void 0||k!==void 0){var g=new _.wq;h!==void 0&&_.SYa(g,h);k!==void 0&&_.RYa(g,k)}else g=void 0}a=
+{v_:b,viewerType:c,modalityOverride:d,entrypoint:e,interactionVed:f,xz:g,MGa:a.getReplaceContainingViewer(),contentPluginType:a.getContentPluginType(),Eda:a.getSerializedPluginData(),tFb:!!a.getUseDomSwipeGroup?.(),YQ:a.getSerializedCloseConfig?(0,_.j9d)(a.getSerializedCloseConfig()):void 0,contentId:a.getContentId?.(),P1:a.getDisableEntrypointMorph?.(),shellStyleClass:a.getShellStyleClass?.(),ariaLabel:a.getAriaLabel?.(),qH:a.getSerializedSwipeConfig?h4E(a.getSerializedSwipeConfig()):void 0};return this.Gi.showViewerLite(a)}});
+_.x();
+});
+// Google Inc.

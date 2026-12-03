@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>East African Music Discovery</title>
+  <title>East Africa Music Discovery</title>
   <meta name="description" content="Search songs and artists, filter by genre and country, preview tracks and save favorites." />
-  <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+ <link rel="icon" href="images/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+<meta name="theme-color" content="#0e2f44" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet" />
@@ -16,10 +20,14 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./" aria-label="East African Music Discovery home">
-        <img src="images/icon.svg" alt="" width="40" height="40" />
-        <span class="brand-text">East African <em>Music Discovery</em></span>
-      </a>
+      <a class="brand" href="./" aria-label="East Africa Music Discovery home">
+  <img
+    class="brand-logo"
+    src="images/logo.webp"
+    alt="East Africa Music Discovery"
+    
+  />
+</a>
       <nav class="nav" aria-label="Main">
         <button type="button" class="nav-btn is-active" id="nav-discover" aria-pressed="true">Discover</button>
         <button type="button" class="nav-btn" id="nav-favorites" aria-pressed="false">
@@ -85,11 +93,13 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Music data from the Apple iTunes Search API and MusicBrainz. Previews are 30-second clips provided by Apple.</p>
-      <p class="small">WDD330 Web Frontend Development II &middot; Wycliff Byakagaba</p>
+
+
+      <p class="small">WDD330 Web Frontend Development II &middot; Wycliff Byakagaba @2026</p>
     </div>
   </footer>
 
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
+
