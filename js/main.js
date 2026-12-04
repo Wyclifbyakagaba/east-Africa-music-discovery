@@ -224,7 +224,7 @@ function createCard(song) {
       class: "icon-btn fav",
       "data-action": "fav",
       "aria-pressed": String(saved),
-      "aria-label": `Save ${song.name} to favorites`,
+     "aria-label": `${saved ? "Remove" : "Save"} ${song.name} ${saved ? "from" : "to"} favorites`,
     },
     icon("heart"),
     h("span", {
@@ -806,6 +806,17 @@ function togglePlay(song) {
 }
 
 audio.addEventListener("ended", stopAudio);
+audio.addEventListener("error", () => {
+  console.error("AUDIO ERROR:", audio.error);
+});
+
+audio.addEventListener("playing", () => {
+  console.log("AUDIO IS PLAYING");
+});
+
+audio.addEventListener("canplay", () => {
+  console.log("AUDIO CAN PLAY");
+});
 
 /* ------------------------------------------------------------------ */
 /* Favorites                                                           */
@@ -830,8 +841,10 @@ function toggleFavorite(song, li) {
   const btn = $(".fav", li);
 
   btn.setAttribute("aria-pressed", String(saved));
-
-  $(".fav-label", btn).textContent = saved ? "Saved" : "Save";
+  btn.setAttribute(
+  "aria-label",
+  `${saved ? "Remove" : "Save"} ${song.name} ${saved ? "from" : "to"} favorites`
+);
 
   if (state.view === "favorites" && !saved) {
     if (state.playingId === song.id) {

@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>East Africa Music Discovery</title>
-  <meta name="description" content="Search songs and artists, filter by genre and country, preview tracks and save favorites." />
+  <title>East Africa Music Discovery | Discover East African Music</title>
+
+ <meta name="description" content="Discover East Africa music, search artists and songs, filter by country and genre, preview tracks and save your favorite music." />
+ <meta name="author" content="Wycliff Byakagaba" />
+
+ <meta property="og:title" content="East Africa Music Discovery" />
+ <meta property="og:description" content="Discover East Africa artists, songs and music across the region." />
+ <meta property="og:type" content="website" />
+ <meta property="og:url" content="https://east-africa-music-discovery.onrender.com/" />
+ <meta property="og:image" content="https://east-africa-music-discovery.onrender.com/images/logo.webp" />
  <link rel="icon" href="images/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png" />
@@ -31,14 +39,24 @@
       <nav class="nav" aria-label="Main">
         <button type="button" class="nav-btn is-active" id="nav-discover" aria-pressed="true">Discover</button>
         <button type="button" class="nav-btn" id="nav-favorites" aria-pressed="false">
-          Favorites <span class="badge" id="fav-count" aria-label="saved favorites">0</span>
+          Favorites <span class="badge" id="fav-count">0</span>
         </button>
       </nav>
     </div>
     <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
   </header>
      
-     <div class="music-wave" aria-hidden="true">
+  <main class="container">
+   <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <h1 id="hero-title">Find the sound of East Africa</h1>
+    <p>
+      Search songs and artists, narrow by genre and country,
+      preview a clip and keep the tracks you love.
+    </p>"aria-label": `${saved ? "Remove" : "Save"} ${song.name} ${saved ? "from" : "to"} favorites`,
+  </div>
+
+  <div class="music-wave" aria-hidden="true">
     <span></span><span></span><span></span>
     <span></span><span></span><span></span>
     <span></span><span></span><span></span>
@@ -46,12 +64,6 @@
     <span></span><span></span><span></span>
   </div>
 </section>
-  <main class="container">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">Find the sound of East Africa</h1>
-      <p>Search songs and artists, narrow by country and genre, preview a clip and keep the tracks you love.</p>
-    </div>
-    </section>
 
     <form id="search-form" class="search-panel" role="search" autocomplete="off">
       <div class="field field-search">
@@ -96,7 +108,7 @@
     <div class="modal-backdrop" data-close></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
       <button type="button" class="modal-close" data-close aria-label="Close details">&times;</button>
-      <div id="detail-body"></div>
+      <div id="detail-body"><h2 id="detail-title">Track details</h2></div>
     </div>
   </div>
 
@@ -110,4 +122,3 @@
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
-
